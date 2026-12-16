@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: rouh-perfumes
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    region: frankfurt
+    healthCheckPath: /api/health
+    disk:
+      name: rouh-perfumes-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DB_PATH
+        value: /var/data/rouh_perfumes.sqlite
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: APP_BASE_URL
+        sync: false
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: STORE_PHONE
+        value: "07733394011"
+      - key: STORE_INSTAGRAM
+        value: https://www.instagram.com/rouh_perfumes2/
+      - key: WHATSAPP_ENABLED
+        value: "false"
